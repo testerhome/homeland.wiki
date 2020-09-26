@@ -13,7 +13,6 @@ ALTER TABLE users DROP COLUMN verified;
 
 ## Rails console中运行
 ```
-# 在Rails console中运行
 > require "./db/migrate/20200721022652_migrate_profile_data.rb"
 MigrateProfileData.new.up
 ```
