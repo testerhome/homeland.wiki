@@ -1,18 +1,47 @@
-# 升级后的数据迁移
+## 1. 创建一个临时的数据库
 
-官网升级后需要对数据进行迁移，一下是汇总的迁移脚本
-
-**需要等老的数据导入进去之后再运行**
-
-## PG数据库中运行
 ```
-ALTER TABLE topics RENAME excellent TO grade;
-DROP TABLE  IF EXISTS posts;
-ALTER TABLE users DROP COLUMN verified;
+psql> CREATE DATABASE tmp_testerhome;
 ```
 
-## Rails console中运行
+## 2. 调整临时数据库中的一些字段
+
 ```
+> psql -d tmp_testerhome
+
+tmp_testerhome=# ALTER TABLE topics RENAME excellent TO grade;
+tmp_testerhome=# DROP TABLE  IF EXISTS posts;
+tmp_testerhome=# ALTER TABLE users DROP COLUMN verified;
+```
+
+## 3. 把临时数据库中的数据导出
+
+**只需要导出数据不需要schema，同时也不需要导出migration，因为migration的数据需要通过db:migrate来生成**
+
+```
+pg_dump --data-only -d tmp_testerhome  -T schema_migrations > new_database
+```
+
+## 4. 创建真正的数据库
+
+```
+> bin/rails db:create
+> bin/rails db:migrate
+```
+
+## 5. 把真实数据导入到新的数据库中
+
+```
+cat new_database | psql testerhome-dev
+```
+
+
+## 6. 迁移旧数据
+
+
+```
+> bin/rails c
+
 > require "./db/migrate/20200721022652_migrate_profile_data.rb"
-MigrateProfileData.new.up
+> MigrateProfileData.new.up
 ```
