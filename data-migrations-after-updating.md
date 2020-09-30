@@ -62,4 +62,4 @@ cat new_database | psql testerhome-dev
 - https://github.com/homeland-plugins/site
 - https://github.com/homeland-plugins/jobs
 
-需要自己下载安装包，添加到后台。
+需要自己下载安装包，添加到后台。**插件会包含对应的migrations文件，需要安装插件之后再进行数据迁移。**
