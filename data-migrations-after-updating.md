@@ -59,7 +59,7 @@ pg_dump --data-only -d tmp_testerhome  -T schema_migrations -T ar_internal_metad
 ## 5. 把真实数据导入到新的数据库中
 
 ```
-cat new_database | psql testerhome-dev
+cat new_database | psql homeland
 ```
 
 
