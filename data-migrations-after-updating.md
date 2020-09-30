@@ -1,3 +1,5 @@
+# 数据迁移
+
 ## 1. 创建一个临时的数据库
 
 ```
@@ -52,3 +54,12 @@ cat new_database | psql testerhome-dev
 > require "./db/migrate/20200721022652_migrate_profile_data.rb"
 > MigrateProfileData.new.up
 ```
+
+# 插件安装
+插件主要包括
+
+- https://github.com/homeland-plugins/wiki
+- https://github.com/homeland-plugins/site
+- https://github.com/homeland-plugins/jobs
+
+需要自己下载安装包，添加到后台。
