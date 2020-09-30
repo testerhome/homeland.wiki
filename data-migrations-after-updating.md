@@ -28,7 +28,7 @@ tmp_testerhome=# ALTER TABLE users DROP COLUMN verified;
 **只需要导出数据不需要schema，同时也不需要导出migration，因为migration的数据需要通过db:migrate来生成**
 
 ```
-pg_dump --data-only -d tmp_testerhome  -T schema_migrations > new_database
+pg_dump --data-only -d tmp_testerhome  -T schema_migrations -T ar_internal_metadata > new_database
 ```
 
 ## 4. 创建真正的数据库
