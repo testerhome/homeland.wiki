@@ -4,6 +4,13 @@
 psql> CREATE DATABASE tmp_testerhome;
 ```
 
+把数据导入临时数据库
+
+```
+cat forlantest.sql| psql tmp_testerhome
+```
+
+
 ## 2. 调整临时数据库中的一些字段
 
 ```
