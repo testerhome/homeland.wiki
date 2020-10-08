@@ -136,3 +136,20 @@
 </div>
 
 ```
+
+
+需要给`notification_sidebar_advertise`设置
+
+```
+<div class="card">
+    <div class="card-header"><i class="fa fa-heart" style="color:red"></i> 活动提醒</div>
+    <div class="card-body">
+
+        <i class="fa fa-pencil"> </i><a href='https://testerhome.com/topics/16506?source=notification-sider-bar'>
+            快来申请社区专栏~</a>
+        <hr />
+        <img width="18px" title=":revolving_hearts:" alt="🐷" src="https://twemoji.maxcdn.com/2/svg/1f437.svg"
+            class="twemoji"><a href='https://testerhome.com/topics/24159'> MTSC深圳大会开始征集议题啦！</a>
+  </div>
+</div>
+```
