@@ -1,7 +1,7 @@
 需要给变量`navbar_html`设置以下值
 
 ```
-<li class="nav-item"><a class="nav-link" href="/github_statistics">TTF榜单<span style="position:absolute; top: 16px" class="badge badge-danger">新</span></a></li>
+<li class="nav-item" style="position: relative"><a class="nav-link" href="/github_statistics">TTF榜单<span style="position:absolute; top: 16px" class="badge badge-danger">新</span></a></li>
 ```
 
 需要给变量`topic_index_sidebar_html`设置以下值
