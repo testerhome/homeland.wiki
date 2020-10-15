@@ -72,3 +72,7 @@ cat new_database | psql homeland
 > require "./db/migrate/20200721022652_migrate_profile_data.rb"
 > MigrateProfileData.new.up
 ```
+
+## 7. 搜索功能
+
+数据迁移完成之后跑一下 bin/rails reindex重新创建索引。
